@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyzer Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Sentiment Analyzer Pro</h1>
+            <p>Analyze the sentiment of your text using AI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <textarea 
+                    id="textInput" 
+                    placeholder="Enter your text here... (e.g., 'I love this product!', 'This is terrible.', 'It is okay.')"
+                    rows="5"
+                ></textarea>
+                <button id="analyzeBtn">Analyze Sentiment</button>
+                <button id="clearBtn">Clear</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing sentiment...</p>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="sentiment-card">
+                    <div class="sentiment-header">
+                        <span id="sentimentEmoji" class="emoji">😊</span>
+                        <h2 id="sentimentText">Positive</h2>
+                    </div>
+                    <div class="confidence">
+                        <span>Confidence: </span>
+                        <span id="confidenceValue" style="color: #10b981;">85%</span>
+                    </div>
+                </div>
+
+                <div class="probabilities">
+                    <h3>Detailed Analysis</h3>
+                    <div class="prob-bars">
+                        <div class="prob-item">
+                            <span>Positive</span>
+                            <div class="prob-bar">
+                                <div class="prob-fill positive" style="width: 0%;"></div>
+                            </div>
+                            <span class="prob-value">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span>Negative</span>
+                            <div class="prob-bar">
+                                <div class="prob-fill negative" style="width: 0%;"></div>
+                            </div>
+                            <span class="prob-value">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span>Neutral</span>
+                            <div class="prob-bar">
+                                <div class="prob-fill neutral" style="width: 0%;"></div>
+                            </div>
+                            <span class="prob-value">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cleaned-text">
+                    <h4>Processed Text:</h4>
+                    <p id="cleanedText">...</p>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <p>❌ <span id="errorText">An error occurred</span></p>
+            </div>
+        </div>
+
+        <div class="examples">
+            <h3>Try these examples:</h3>
+            <div class="example-buttons">
+                <button class="example-btn" data-text="I absolutely love this! It's amazing and perfect in every way.">😊 Positive</button>
+                <button class="example-btn" data-text="This is terrible and I hate it. Worst experience ever.">😞 Negative</button>
+                <button class="example-btn" data-text="It's okay, nothing special but gets the job done.">😐 Neutral</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with Flask & Machine Learning | Sentiment Analyzer Pro</p>
+            <button id="retrainBtn" class="retrain-btn">Retrain Model</button>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
